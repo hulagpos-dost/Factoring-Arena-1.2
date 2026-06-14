@@ -1,0 +1,2953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Factoring Arena I</title>
+
+  <style>
+:root {
+  --bg1: #050505;
+  --bg2: #101010;
+  --panel: rgba(255, 230, 0, 0.06);
+  --yellow: #ffe600;
+  --yellow2: #fff04a;
+  --yellow3: #fff78a;
+  --blackCard: rgba(18, 18, 18, 0.92);
+  --blackSoft: rgba(255, 255, 255, 0.04);
+  --text: #fffde7;
+  --muted: #d8cf6a;
+  --red: #ff5c5c;
+  --green: #67ff9a;
+  --shadow: 0 0 18px rgba(255, 230, 0, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(255, 230, 0, 0.10), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(255, 230, 0, 0.07), transparent 34%),
+    linear-gradient(135deg, var(--bg1), var(--bg2));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 22px;
+}
+
+.app {
+  width: min(1080px, 100%);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================
+   PREMIUM HEADER
+========================= */
+
+.header {
+  text-align: center;
+}
+
+.premium-header {
+  margin-bottom: 30px;
+  padding-top: 8px;
+}
+
+.eyebrow {
+  width: fit-content;
+  margin: 0 auto 14px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 230, 0, 0.34);
+  border-radius: 999px;
+  background: rgba(255, 230, 0, 0.055);
+  color: var(--yellow3);
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  box-shadow: 0 0 18px rgba(255, 230, 0, 0.08);
+}
+
+.header h1,
+.premium-header h1 {
+  margin: 0;
+  font-size: clamp(2.7rem, 7vw, 5.2rem);
+  line-height: 0.92;
+  letter-spacing: -2px;
+  color: var(--yellow);
+  text-shadow:
+    0 0 12px rgba(255, 230, 0, 0.25),
+    0 0 34px rgba(255, 230, 0, 0.12);
+}
+
+.subtitle,
+.premium-header .subtitle {
+  max-width: 680px;
+  margin: 16px auto 0;
+  color: rgba(255, 253, 231, 0.72);
+  font-size: clamp(0.95rem, 2vw, 1.12rem);
+  line-height: 1.45;
+}
+
+/* =========================
+   GENERAL CARD
+========================= */
+
+.card {
+  background:
+    radial-gradient(circle at top left, rgba(255, 230, 0, 0.05), transparent 32%),
+    linear-gradient(145deg, rgba(255, 230, 0, 0.03), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 230, 0, 0.22);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  padding: 24px;
+}
+
+/* =========================
+   PREMIUM SETUP SCREEN
+========================= */
+
+.setup-card {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at top left, rgba(255, 230, 0, 0.08), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(255, 230, 0, 0.035), transparent 34%),
+    linear-gradient(145deg, rgba(18, 18, 18, 0.96), rgba(9, 9, 9, 0.96));
+  border: 1px solid rgba(255, 230, 0, 0.20);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.025) inset,
+    0 24px 70px rgba(0, 0, 0, 0.55),
+    0 0 28px rgba(255, 230, 0, 0.10);
+}
+
+.setup-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.setup-kicker {
+  color: var(--yellow);
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.setup-top h2 {
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 2.35rem);
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -1px;
+}
+
+.setup-top p {
+  max-width: 620px;
+  margin: 10px 0 0;
+  color: rgba(255, 253, 231, 0.62);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.setup-pill {
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 230, 0, 0.24);
+  background: rgba(255, 230, 0, 0.075);
+  color: var(--yellow3);
+  font-size: 0.82rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.setup-block {
+  padding: 22px;
+  border-radius: 24px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+  border: 1px solid rgba(255, 230, 0, 0.13);
+  margin-bottom: 18px;
+}
+
+.setup-label {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.setup-label span {
+  color: var(--yellow);
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.setup-label strong {
+  color: rgba(255, 253, 231, 0.92);
+  font-size: 1.08rem;
+  letter-spacing: 0.2px;
+}
+
+.section-title {
+  color: var(--yellow3);
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* =========================
+   BUTTONS + SETUP GRIDS
+========================= */
+
+.mode-grid,
+.option-grid {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.mode-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.option-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.mode-btn,
+.option-btn,
+.main-btn,
+.small-btn {
+  border: 1px solid rgba(255, 230, 0, 0.22);
+  border-radius: 18px;
+  padding: 16px;
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  transition: 0.18s ease;
+}
+
+.mode-btn:hover,
+.option-btn:hover,
+.main-btn:hover,
+.small-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 14px rgba(255, 230, 0, 0.18);
+}
+
+.mode-btn.active,
+.option-btn.active {
+  background: var(--yellow);
+  color: #111;
+  border-color: var(--yellow2);
+}
+
+.mode-btn span {
+  display: block;
+  font-size: 0.78rem;
+  margin-top: 7px;
+  opacity: 0.9;
+  font-weight: 700;
+}
+
+.premium-mode-grid {
+  gap: 14px;
+  margin-bottom: 0;
+}
+
+.premium-mode-grid .mode-btn {
+  min-height: 132px;
+  padding: 22px 20px;
+  text-align: left;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at top left, rgba(255, 230, 0, 0.055), transparent 34%),
+    rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 230, 0, 0.18);
+  box-shadow: none;
+}
+
+.premium-mode-grid .mode-btn small {
+  display: block;
+  color: var(--yellow3);
+  font-size: 0.76rem;
+  font-weight: 950;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 11px;
+}
+
+.premium-mode-grid .mode-btn strong {
+  display: block;
+  color: var(--text);
+  font-size: 1.2rem;
+  font-weight: 950;
+  line-height: 1.1;
+}
+
+.premium-mode-grid .mode-btn span {
+  color: rgba(255, 253, 231, 0.58);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  margin-top: 10px;
+}
+
+.premium-mode-grid .mode-btn:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 230, 0, 0.36);
+  background:
+    radial-gradient(circle at top left, rgba(255, 230, 0, 0.095), transparent 38%),
+    rgba(255, 255, 255, 0.045);
+}
+
+.premium-mode-grid .mode-btn.active {
+  background:
+    linear-gradient(135deg, var(--yellow), #fff176);
+  border-color: rgba(255, 246, 130, 0.95);
+  box-shadow:
+    0 14px 32px rgba(255, 230, 0, 0.14),
+    0 0 0 1px rgba(255, 255, 255, 0.26) inset;
+}
+
+.premium-mode-grid .mode-btn.active small,
+.premium-mode-grid .mode-btn.active strong,
+.premium-mode-grid .mode-btn.active span {
+  color: #111;
+}
+
+.premium-mode-grid .mode-btn.active span {
+  opacity: 0.76;
+}
+
+.premium-option-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 0;
+}
+
+.premium-option-grid .option-btn {
+  min-height: 76px;
+  border-radius: 22px;
+  padding: 18px;
+  text-align: left;
+}
+
+.premium-option-grid .option-btn strong {
+  display: block;
+  font-size: 1.04rem;
+  font-weight: 950;
+}
+
+.premium-option-grid .option-btn span {
+  display: block;
+  margin-top: 5px;
+  color: rgba(255, 253, 231, 0.58);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.premium-option-grid .option-btn.active span {
+  color: rgba(0, 0, 0, 0.66);
+}
+
+.main-btn {
+  width: 100%;
+  font-size: 1.1rem;
+  padding: 17px;
+  background: var(--yellow);
+  color: #111;
+  border: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.premium-start {
+  margin-top: 8px;
+  height: 72px;
+  border-radius: 24px;
+  font-size: 1.2rem;
+  font-weight: 950;
+  letter-spacing: 2px;
+  box-shadow:
+    0 18px 38px rgba(255, 230, 0, 0.14),
+    0 0 0 1px rgba(255, 255, 255, 0.28) inset;
+}
+
+.premium-start:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 22px 44px rgba(255, 230, 0, 0.20),
+    0 0 0 1px rgba(255, 255, 255, 0.34) inset;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+.input-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+input {
+  border: 1px solid rgba(255, 230, 0, 0.3);
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--text);
+  padding: 13px 14px;
+  border-radius: 14px;
+  outline: none;
+  text-align: center;
+  font-weight: 800;
+}
+
+input:focus {
+  border-color: var(--yellow);
+  box-shadow: 0 0 10px rgba(255, 230, 0, 0.22);
+}
+
+#timeLimit {
+  width: 210px;
+}
+
+.setup-card #timeBox {
+  margin: 18px 0 0;
+}
+
+.setup-card #timeLimit {
+  width: min(300px, 100%);
+  height: 52px;
+  border-radius: 16px;
+}
+
+/* =========================
+   GAME SCREEN
+========================= */
+
+#gameScreen.card {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.stat {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 230, 0, 0.2);
+  border-radius: 18px;
+  padding: 14px;
+  text-align: center;
+}
+
+.stat span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-bottom: 4px;
+}
+
+.stat strong {
+  color: var(--yellow);
+  font-size: 1.35rem;
+}
+
+.game-area {
+  text-align: center;
+}
+
+/* BADGE + GUIDE */
+
+.badge-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: rgba(255, 230, 0, 0.08);
+  border: 1px solid rgba(255, 230, 0, 0.28);
+  color: var(--yellow3);
+  font-weight: 800;
+  margin-bottom: 0;
+}
+
+.factor-guide {
+  width: fit-content;
+  max-width: 92%;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 230, 0, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 230, 0, 0.045);
+  color: rgba(255, 253, 231, 0.75);
+  font-size: 0.82rem;
+  font-weight: 850;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.factor-guide strong {
+  color: var(--yellow3);
+}
+
+.question {
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  font-weight: 900;
+  color: var(--yellow3);
+  text-shadow: 0 0 10px rgba(255, 230, 0, 0.2);
+  margin: 14px 0 10px;
+  min-height: 80px;
+}
+
+/* =========================
+   GAME 1 CHOICES
+========================= */
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px auto;
+  max-width: 950px;
+}
+
+.choice-btn {
+  border: 1px solid rgba(255, 230, 0, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  border-radius: 20px;
+  padding: 20px 16px;
+  font-size: 1.25rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.18s ease;
+  min-height: 86px;
+}
+
+.choice-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 230, 0, 0.09);
+  box-shadow: 0 0 12px rgba(255, 230, 0, 0.18);
+}
+
+.choice-btn.correct {
+  background: rgba(103, 255, 154, 0.15);
+  border-color: rgba(103, 255, 154, 0.7);
+  color: #c8ffd9;
+}
+
+.choice-btn.wrong {
+  background: rgba(255, 92, 92, 0.15);
+  border-color: rgba(255, 92, 92, 0.75);
+  color: #ffd4d4;
+}
+
+.choice-btn.nonfactor-btn {
+  grid-column: 1 / 3;
+  justify-self: center;
+  width: min(460px, 100%);
+  border-color: rgba(255, 230, 0, 0.45);
+  background: rgba(255, 230, 0, 0.07);
+}
+
+/* =========================
+   GAME 2 FACTOR INPUTS
+========================= */
+
+.factor-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 24px auto 18px;
+}
+
+.factor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+.factor input {
+  width: 64px;
+  height: 52px;
+  font-size: 1.25rem;
+  font-weight: 900;
+  border: none;
+  border-bottom: 3px solid rgba(255, 230, 0, 0.55);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--yellow3);
+  text-align: center;
+  padding: 8px 6px;
+  box-shadow: none;
+}
+
+.factor input:focus {
+  border-color: var(--yellow);
+  background: rgba(255, 230, 0, 0.08);
+  box-shadow: 0 8px 18px rgba(255, 230, 0, 0.08);
+}
+
+.factor input::placeholder {
+  color: rgba(255, 253, 231, 0.38);
+}
+
+.factor input::-webkit-outer-spin-button,
+.factor input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.factor input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.symbol {
+  font-weight: 950;
+  color: var(--yellow);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.factor-box > .symbol {
+  font-size: 2rem;
+}
+
+/* Game 2 clean display: (x ± __)(x ± __) */
+
+.factor-box.game2-mode .factor {
+  gap: 10px;
+}
+
+.factor-box.game2-mode .factor input:first-child {
+  display: none;
+}
+
+.factor-box.game2-mode .factor .symbol {
+  display: none;
+}
+
+.factor-box.game2-mode .factor::before {
+  content: "x";
+  color: var(--yellow);
+  font-size: 2rem;
+  font-weight: 950;
+  line-height: 1;
+}
+
+.factor-box.game2-mode .factor input:last-child {
+  width: 82px;
+}
+
+/* =========================
+   SIGN PICKER
+========================= */
+
+.sign-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sign-toggle {
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 230, 0, 0.55);
+  background: rgba(255, 230, 0, 0.12);
+  color: var(--yellow);
+  border-radius: 14px;
+  font-size: 1.45rem;
+  font-weight: 950;
+  cursor: pointer;
+  transition: 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sign-toggle:hover {
+  background: rgba(255, 230, 0, 0.2);
+  box-shadow: 0 0 12px rgba(255, 230, 0, 0.2);
+  transform: translateY(-1px);
+}
+
+.sign-toggle.unset {
+  color: var(--yellow3);
+  border-color: rgba(255, 230, 0, 0.75);
+  background: rgba(255, 230, 0, 0.05);
+  box-shadow: 0 0 10px rgba(255, 230, 0, 0.14);
+}
+
+.sign-toggle.negative {
+  color: #ff5c5c;
+  border-color: rgba(255, 92, 92, 0.65);
+  background: rgba(255, 92, 92, 0.12);
+}
+
+.sign-menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(10, 10, 10, 0.96);
+  border: 1px solid rgba(255, 230, 0, 0.35);
+  box-shadow: 0 0 18px rgba(255, 230, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.18s ease;
+  z-index: 50;
+}
+
+.sign-picker.open .sign-menu {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.sign-choice {
+  width: 42px;
+  height: 36px;
+  border: 1px solid rgba(255, 230, 0, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 230, 0, 0.08);
+  color: var(--yellow);
+  font-size: 1.3rem;
+  font-weight: 950;
+  cursor: pointer;
+}
+
+.sign-choice:hover {
+  background: rgba(255, 230, 0, 0.2);
+}
+
+.sign-choice.minus {
+  color: #ff5c5c;
+  border-color: rgba(255, 92, 92, 0.45);
+  background: rgba(255, 92, 92, 0.08);
+}
+
+.sign-choice.minus:hover {
+  background: rgba(255, 92, 92, 0.18);
+}
+
+/* =========================
+   GAME 3 ROOT INPUTS
+========================= */
+
+.root-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 24px auto 18px;
+}
+
+.root-label,
+.root-comma {
+  color: var(--yellow);
+  font-size: 2rem;
+  font-weight: 950;
+}
+
+.root-box input {
+  width: 120px;
+  height: 54px;
+  font-size: 1.25rem;
+  font-weight: 900;
+  border: none;
+  border-bottom: 3px solid rgba(255, 230, 0, 0.55);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--yellow3);
+  text-align: center;
+  padding: 8px 6px;
+  box-shadow: none;
+}
+
+.root-box input:focus {
+  border-color: var(--yellow);
+  background: rgba(255, 230, 0, 0.08);
+  box-shadow: 0 8px 18px rgba(255, 230, 0, 0.08);
+}
+
+.root-box input::placeholder {
+  color: rgba(255, 253, 231, 0.38);
+}
+
+/* =========================
+   FEEDBACK + CONTROLS
+========================= */
+
+.feedback {
+  min-height: 32px;
+  font-weight: 900;
+  margin: 12px 0;
+  font-size: 1.05rem;
+}
+
+.feedback.good {
+  color: var(--green);
+}
+
+.feedback.bad {
+  color: var(--red);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.small-btn {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.small-btn.check {
+  background: var(--yellow);
+  color: #111;
+  border: none;
+}
+
+.small-btn.danger {
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffb7b7;
+  border: 1px solid rgba(255, 92, 92, 0.35);
+}
+
+/* =========================
+   RESULT OVERLAY
+========================= */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 22px;
+  z-index: 100;
+}
+
+.result-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: grid;
+  place-items: center;
+  padding: 40px 24px;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(2px);
+}
+
+.result-overlay .result-card {
+  width: min(820px, 92vw);
+  text-align: left;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  animation: resultPopCentered 0.38s ease;
+}
+
+.result-overlay .result-card h2 {
+  margin: 0;
+  font-size: clamp(54px, 10vw, 96px);
+  line-height: 0.9;
+  letter-spacing: -2px;
+  font-weight: 950;
+  color: var(--yellow);
+  text-shadow: 0 0 14px rgba(255, 230, 0, 0.28);
+}
+
+.result-reason {
+  margin: 24px 0 12px;
+  font-weight: 800;
+}
+
+.result-question {
+  display: block;
+  color: rgba(255, 253, 231, 0.92);
+  font-size: clamp(23px, 4vw, 34px);
+  font-weight: 950;
+  margin-bottom: 10px;
+  line-height: 1.1;
+}
+
+.result-answer-line {
+  display: block;
+  color: #ff4d4d;
+  font-size: clamp(18px, 3vw, 25px);
+  font-weight: 950;
+  line-height: 1.25;
+  text-shadow:
+    0 0 10px rgba(255, 77, 77, 0.45),
+    0 0 24px rgba(255, 77, 77, 0.2);
+}
+
+.final-modes {
+  margin: 16px 0 28px;
+  color: rgba(255, 253, 231, 0.82);
+  font-weight: 900;
+  font-size: clamp(16px, 2.4vw, 22px);
+  line-height: 1.4;
+  max-width: 760px;
+}
+
+.result-overlay .result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(150px, 1fr));
+  gap: 14px;
+  max-width: 780px;
+  margin: 28px 0;
+}
+
+.result-overlay .result-grid div {
+  padding: 18px 16px;
+  border-radius: 14px;
+  background: rgba(20, 20, 20, 0.62);
+  border: 1px solid rgba(255, 230, 0, 0.24);
+  backdrop-filter: blur(3px);
+}
+
+.result-overlay .result-grid span {
+  display: block;
+  color: rgba(255, 253, 231, 0.78);
+  font-size: 13px;
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+.result-overlay .result-grid strong {
+  font-size: 36px;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.result-overlay #playAgainBtn {
+  width: min(620px, 100%);
+  margin-top: 6px;
+}
+
+.footer-note {
+  text-align: center;
+  color: rgba(255, 253, 231, 0.5);
+  margin-top: 16px;
+  font-size: 0.82rem;
+}
+
+@keyframes resultPopCentered {
+  0% {
+    transform: scale(0.96) translateY(18px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 760px) {
+  body {
+    align-items: flex-start;
+    padding: 18px 10px;
+  }
+
+  .app {
+    width: 100%;
+  }
+
+  .premium-header {
+    margin-bottom: 22px;
+  }
+
+  .eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 2px;
+    padding: 7px 12px;
+  }
+
+  .premium-header h1,
+  .header h1 {
+    letter-spacing: -1px;
+    font-size: clamp(2.5rem, 14vw, 4rem);
+  }
+
+  .premium-header .subtitle,
+  .subtitle {
+    font-size: 0.9rem;
+    max-width: 92%;
+  }
+
+  .setup-card {
+    border-radius: 24px;
+    padding: 18px;
+  }
+
+  .setup-top {
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .setup-pill {
+    width: fit-content;
+    font-size: 0.76rem;
+  }
+
+  .setup-block {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .setup-label {
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+
+  .mode-grid,
+  .premium-mode-grid,
+  .option-grid,
+  .premium-option-grid,
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .premium-mode-grid .mode-btn {
+    min-height: 112px;
+    padding: 18px;
+  }
+
+  .premium-option-grid .option-btn {
+    min-height: 70px;
+  }
+
+  .premium-start {
+    height: 64px;
+    border-radius: 20px;
+  }
+
+  .badge-row {
+    gap: 8px;
+  }
+
+  .factor-guide {
+    border-radius: 14px;
+    font-size: 0.72rem;
+    padding: 7px 10px;
+  }
+
+  .choice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .choice-btn {
+    font-size: 0.95rem;
+    padding: 14px 10px;
+    min-height: 74px;
+    border-radius: 16px;
+  }
+
+  .choice-btn.nonfactor-btn {
+    grid-column: 1 / 3;
+    width: min(320px, 100%);
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .factor-box {
+    gap: 6px;
+    margin: 22px auto 16px;
+  }
+
+  .factor input {
+    width: 52px;
+    height: 48px;
+    font-size: 1.05rem;
+  }
+
+  .factor-box.game2-mode .factor input:last-child {
+    width: 64px;
+  }
+
+  .sign-toggle {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    font-size: 1.15rem;
+  }
+
+  .sign-choice {
+    width: 38px;
+    height: 34px;
+    font-size: 1.15rem;
+  }
+
+  .symbol {
+    font-size: 1.45rem;
+  }
+
+  .factor-box > .symbol {
+    font-size: 1.65rem;
+  }
+
+  .factor-box.game2-mode .factor::before {
+    font-size: 1.65rem;
+  }
+
+  .root-box {
+    gap: 8px;
+  }
+
+  .root-label,
+  .root-comma {
+    font-size: 1.5rem;
+  }
+
+  .root-box input {
+    width: 88px;
+    height: 48px;
+    font-size: 1.05rem;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .question {
+    font-size: clamp(2.2rem, 13vw, 4rem);
+  }
+
+  .result-overlay {
+    padding: 54px 24px;
+    background: rgba(0, 0, 0, 0.68);
+  }
+
+  .result-overlay .result-card h2 {
+    font-size: clamp(44px, 15vw, 62px);
+  }
+
+  .result-question {
+    font-size: 22px;
+  }
+
+  .result-answer-line {
+    font-size: 17px;
+  }
+
+  .result-overlay .result-grid {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+  }
+
+  .result-overlay #playAgainBtn {
+    width: 100%;
+  }
+}
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+  <div class="header premium-header">
+    <div class="eyebrow">HULAGPOS-UPCAT 2026</div>
+    <h1>Factoring Arena I</h1>
+    <div class="subtitle">Integer factors, special products, and quadratic roots.</div>
+  </div>
+
+  <!-- SETUP SCREEN -->
+  <section id="setupScreen" class="card setup-card">
+    <div class="setup-top">
+      <div>
+        <div class="setup-kicker">SETUP</div>
+        <h2>Choose your bakbakan</h2>
+        <p>Select one or more game modes. The arena will rotate questions from your chosen modes.</p>
+      </div>
+
+      <div class="setup-pill">
+        Multi-mode enabled
+      </div>
+    </div>
+
+    <div class="setup-block">
+      <div class="setup-label">
+        <span>Step 1</span>
+        <strong>Pumili ng Bakbakan</strong>
+      </div>
+
+      <div class="mode-grid premium-mode-grid">
+        <button class="mode-btn active" data-game="1" type="button">
+          <small>Game 1</small>
+          <strong>Special Factors</strong>
+          <span>Squares, cubes, common monomial, and traps</span>
+        </button>
+
+        <button class="mode-btn" data-game="2" type="button">
+          <small>Game 2</small>
+          <strong>x² + bx + c</strong>
+          <span>Monic quadratic factoring</span>
+        </button>
+
+        <button class="mode-btn" data-game="3" type="button">
+          <small>Game 3</small>
+          <strong>ax² + bx + c = 0</strong>
+          <span>Find roots in lowest terms</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="setup-block">
+      <div class="setup-label">
+        <span>Step 2</span>
+        <strong>Round Type</strong>
+      </div>
+
+      <div class="option-grid premium-option-grid">
+        <button class="option-btn active" data-round="untimed" type="button">
+          <strong>Untimed</strong>
+          <span>Practice mode</span>
+        </button>
+
+        <button class="option-btn" data-round="timed" type="button">
+          <strong>Timed</strong>
+          <span>Speed round</span>
+        </button>
+      </div>
+
+      <div id="timeBox" class="input-row hidden">
+        <input id="timeLimit" type="number" min="10" max="999" placeholder="Time in seconds" />
+      </div>
+    </div>
+
+    <button id="startBtn" class="main-btn premium-start" type="button">
+      Laban
+    </button>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section id="gameScreen" class="card hidden">
+    <div class="stats">
+      <div class="stat">
+        <span>Questions Cleared</span>
+        <strong id="score">0</strong>
+      </div>
+
+      <div class="stat">
+        <span>Streak</span>
+        <strong id="streak">0</strong>
+      </div>
+
+      <div class="stat">
+        <span>Best</span>
+        <strong id="bestStreak">0</strong>
+      </div>
+
+      <div class="stat">
+        <span>Time</span>
+        <strong id="timer">∞</strong>
+      </div>
+    </div>
+
+    <div class="game-area">
+      <div class="badge-row">
+        <div id="gameBadge" class="badge">Game 1 · Special Factors</div>
+
+        <div id="factorGuide" class="factor-guide hidden">
+          Factors <strong>(c)</strong> → Magnitude <strong>(b)</strong> → Direction <strong>(c-b)</strong>
+        </div>
+      </div>
+
+      <div id="question" class="question">x² - 25</div>
+
+      <!-- GAME 1 CHOICES -->
+      <div id="choiceGrid" class="choice-grid hidden"></div>
+
+      <!-- GAME 2 INPUTS -->
+      <div id="factorBox" class="factor-box">
+        <span class="symbol">(</span>
+
+        <div class="factor">
+          <input id="a1" type="number" placeholder="a" />
+          <span class="symbol">x</span>
+          <input id="b1" type="number" placeholder="b" />
+        </div>
+
+        <span class="symbol">)</span>
+
+        <span class="symbol">(</span>
+
+        <div class="factor">
+          <input id="a2" type="number" placeholder="c" />
+          <span class="symbol">x</span>
+          <input id="b2" type="number" placeholder="d" />
+        </div>
+
+        <span class="symbol">)</span>
+      </div>
+
+      <!-- GAME 3 ROOT INPUTS -->
+      <div id="rootBox" class="root-box hidden">
+        <span class="root-label">x =</span>
+        <input id="root1" type="text" placeholder="root 1" />
+
+        <span class="root-comma">,</span>
+
+        <span class="root-label">x =</span>
+        <input id="root2" type="text" placeholder="root 2" />
+      </div>
+
+      <div id="feedback" class="feedback"></div>
+
+      <div class="controls">
+        <button id="checkBtn" class="small-btn check" type="button">Check</button>
+        <button id="quitBtn" class="small-btn danger" type="button">Clue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT OVERLAY -->
+  <div id="resultOverlay" class="overlay result-overlay hidden">
+    <div class="result-card">
+      <h2 id="resultTitle">Game Over</h2>
+
+      <div id="resultReason" class="result-reason">
+        <span class="result-question">x² - 25</span>
+        <span class="result-answer-line">Incorrect. Correct answer: (x + 5)(x - 5)</span>
+      </div>
+
+      <div id="finalModes" class="final-modes">
+        Bakbakan: Factoring Arena I | Game 1 · Special Factors
+      </div>
+
+      <div class="result-grid">
+        <div>
+          <span>Questions Cleared</span>
+          <strong id="finalScore">0</strong>
+        </div>
+
+        <div>
+          <span>Best Streak</span>
+          <strong id="finalBest">0</strong>
+        </div>
+
+        <div>
+          <span>Time</span>
+          <strong id="finalTime">0:00</strong>
+        </div>
+      </div>
+
+      <button id="playAgainBtn" class="main-btn" type="button">Play Again</button>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    UPCAT-AUDD '26-'27
+  </div>
+</div>
+
+  <div class="app">
+    <!-- your app HTML here -->
+  </div>
+
+
+  <script>
+/* =========================
+   FACTORING ARENA I
+   Hulagpos Tutorials
+   Integer Solutions Only
+========================= */
+
+const setupScreen = document.getElementById("setupScreen");
+const gameScreen = document.getElementById("gameScreen");
+const resultOverlay = document.getElementById("resultOverlay");
+
+const modeButtons = document.querySelectorAll(".mode-btn");
+const roundButtons = document.querySelectorAll(".option-btn");
+
+const timeBox = document.getElementById("timeBox");
+const timeLimitInput = document.getElementById("timeLimit");
+
+const startBtn = document.getElementById("startBtn");
+const checkBtn = document.getElementById("checkBtn");
+const quitBtn = document.getElementById("quitBtn");
+const playAgainBtn = document.getElementById("playAgainBtn");
+
+const scoreEl = document.getElementById("score");
+const streakEl = document.getElementById("streak");
+const bestStreakEl = document.getElementById("bestStreak");
+const timerEl = document.getElementById("timer");
+
+const questionEl = document.getElementById("question");
+const gameBadge = document.getElementById("gameBadge");
+const factorGuide = document.getElementById("factorGuide");
+const feedbackEl = document.getElementById("feedback");
+
+const choiceGrid = document.getElementById("choiceGrid");
+const factorBox = document.getElementById("factorBox");
+const rootBox = document.getElementById("rootBox");
+
+const a1Input = document.getElementById("a1");
+const b1Input = document.getElementById("b1");
+const a2Input = document.getElementById("a2");
+const b2Input = document.getElementById("b2");
+
+const root1Input = document.getElementById("root1");
+const root2Input = document.getElementById("root2");
+
+const finalScore = document.getElementById("finalScore");
+const finalBest = document.getElementById("finalBest");
+const finalTime = document.getElementById("finalTime");
+const finalModes = document.getElementById("finalModes");
+const resultTitle = document.getElementById("resultTitle");
+const resultReason = document.getElementById("resultReason");
+
+const NON_FACTORABLE = "Non-factorable";
+
+let selectedGames = [1];
+let activeGame = 1;
+let selectedRound = "untimed";
+
+let currentProblem = null;
+
+let score = 0;
+let streak = 0;
+let bestStreak = 0;
+let mistakes = 0;
+
+let timeLeft = 0;
+let timerInterval = null;
+let gameActive = false;
+let gameStartTime = 0;
+
+let currentQuestionText = "";
+let currentCorrectAnswerText = "";
+
+let b1Sign = null;
+let b2Sign = null;
+
+createSignToggles();
+
+/* =========================
+   SETUP BUTTONS
+========================= */
+
+modeButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const gameNumber = Number(btn.dataset.game);
+
+    if (selectedGames.includes(gameNumber)) {
+      if (selectedGames.length === 1) {
+        showSetupWarning("Choose at least one game mode.");
+        return;
+      }
+
+      selectedGames = selectedGames.filter(game => game !== gameNumber);
+      btn.classList.remove("active");
+    } else {
+      selectedGames.push(gameNumber);
+      btn.classList.add("active");
+    }
+
+    selectedGames.sort((a, b) => a - b);
+  });
+});
+
+roundButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    roundButtons.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedRound = btn.dataset.round;
+
+    if (selectedRound === "timed") {
+      timeBox.classList.remove("hidden");
+    } else {
+      timeBox.classList.add("hidden");
+    }
+  });
+});
+
+startBtn.addEventListener("click", startGame);
+checkBtn.addEventListener("click", checkAnswer);
+
+quitBtn.addEventListener("click", () => {
+  endGame("Game Over", "Walang Clues sa UPCAT, bro.");
+});
+
+playAgainBtn.addEventListener("click", resetToSetup);
+
+document.addEventListener("keydown", e => {
+  if (!gameActive) return;
+
+  if (e.key === "Enter" && activeGame !== 1) {
+    e.preventDefault();
+    checkAnswer();
+  }
+
+  if (e.key === "Enter" && activeGame === 1) {
+    e.preventDefault();
+  }
+});
+
+function showSetupWarning(message) {
+  feedbackEl.textContent = message;
+  feedbackEl.className = "feedback bad";
+
+  setTimeout(() => {
+    if (!gameActive) {
+      feedbackEl.textContent = "";
+      feedbackEl.className = "feedback";
+    }
+  }, 1200);
+}
+
+/* =========================
+   SIGN PICKER
+========================= */
+
+function createSignToggles() {
+  const b1Picker = createSignPicker("b1Sign", sign => {
+    b1Sign = sign;
+  });
+
+  const b2Picker = createSignPicker("b2Sign", sign => {
+    b2Sign = sign;
+  });
+
+  b1Input.parentNode.insertBefore(b1Picker, b1Input);
+  b2Input.parentNode.insertBefore(b2Picker, b2Input);
+
+  b1Input.addEventListener("input", () => forcePositiveOnly(b1Input));
+  b2Input.addEventListener("input", () => forcePositiveOnly(b2Input));
+
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".sign-picker")) {
+      closeAllSignMenus();
+    }
+  });
+}
+
+function createSignPicker(id, setSignCallback) {
+  const wrapper = document.createElement("span");
+  wrapper.className = "sign-picker";
+
+  const mainBtn = document.createElement("button");
+  mainBtn.type = "button";
+  mainBtn.className = "sign-toggle unset";
+  mainBtn.id = id;
+  mainBtn.textContent = "±";
+
+  const menu = document.createElement("div");
+  menu.className = "sign-menu";
+
+  const plusBtn = document.createElement("button");
+  plusBtn.type = "button";
+  plusBtn.className = "sign-choice plus";
+  plusBtn.textContent = "+";
+
+  const minusBtn = document.createElement("button");
+  minusBtn.type = "button";
+  minusBtn.className = "sign-choice minus";
+  minusBtn.textContent = "−";
+
+  menu.appendChild(plusBtn);
+  menu.appendChild(minusBtn);
+
+  wrapper.appendChild(mainBtn);
+  wrapper.appendChild(menu);
+
+  mainBtn.addEventListener("click", e => {
+    e.stopPropagation();
+
+    const isOpen = wrapper.classList.contains("open");
+
+    closeAllSignMenus();
+
+    if (!isOpen) {
+      wrapper.classList.add("open");
+    }
+  });
+
+  plusBtn.addEventListener("click", e => {
+    e.stopPropagation();
+
+    setSignCallback(1);
+    updateSignButton(mainBtn, 1);
+    wrapper.classList.remove("open");
+  });
+
+  minusBtn.addEventListener("click", e => {
+    e.stopPropagation();
+
+    setSignCallback(-1);
+    updateSignButton(mainBtn, -1);
+    wrapper.classList.remove("open");
+  });
+
+  return wrapper;
+}
+
+function closeAllSignMenus() {
+  document.querySelectorAll(".sign-picker").forEach(picker => {
+    picker.classList.remove("open");
+  });
+}
+
+function updateSignButton(button, sign) {
+  if (sign === null) {
+    button.textContent = "±";
+    button.classList.remove("negative");
+    button.classList.add("unset");
+  } else if (sign === 1) {
+    button.textContent = "+";
+    button.classList.remove("negative");
+    button.classList.remove("unset");
+  } else {
+    button.textContent = "−";
+    button.classList.add("negative");
+    button.classList.remove("unset");
+  }
+}
+
+function forcePositiveOnly(input) {
+  if (input.value === "") return;
+
+  const value = Math.abs(Number(input.value));
+  input.value = value;
+}
+
+function resetSignButtons() {
+  b1Sign = null;
+  b2Sign = null;
+
+  const b1SignBtn = document.getElementById("b1Sign");
+  const b2SignBtn = document.getElementById("b2Sign");
+
+  if (b1SignBtn) updateSignButton(b1SignBtn, b1Sign);
+  if (b2SignBtn) updateSignButton(b2SignBtn, b2Sign);
+}
+
+function getSignedConstant(input, sign) {
+  return sign * Math.abs(Number(input.value));
+}
+
+/* =========================
+   GAME FLOW
+========================= */
+
+function startGame() {
+  if (selectedGames.length === 0) {
+    showSetupWarning("Choose at least one game mode.");
+    return;
+  }
+
+  score = 0;
+  streak = 0;
+  bestStreak = 0;
+  mistakes = 0;
+  gameActive = true;
+  gameStartTime = Date.now();
+
+  currentQuestionText = "";
+  currentCorrectAnswerText = "";
+
+  scoreEl.textContent = score;
+  streakEl.textContent = streak;
+  bestStreakEl.textContent = bestStreak;
+  feedbackEl.textContent = "";
+  feedbackEl.className = "feedback";
+
+  setupScreen.classList.add("hidden");
+  gameScreen.classList.remove("hidden");
+  resultOverlay.classList.add("hidden");
+
+  if (selectedRound === "timed") {
+    const chosenTime = Number(timeLimitInput.value);
+
+    if (!chosenTime || chosenTime < 10) {
+      timeLeft = 60;
+    } else {
+      timeLeft = chosenTime;
+    }
+
+    timerEl.textContent = timeLeft;
+    startTimer();
+  } else {
+    timerEl.textContent = "∞";
+  }
+
+  generateNewProblem();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+
+  timerInterval = setInterval(() => {
+    if (!gameActive) return;
+
+    timeLeft--;
+    timerEl.textContent = timeLeft;
+
+    if (timeLeft <= 0) {
+      endGame("Game Over", "Time is up!");
+    }
+  }, 1000);
+}
+
+function endGame(title, message) {
+  gameActive = false;
+  clearInterval(timerInterval);
+
+  const timeUsed = Math.floor((Date.now() - gameStartTime) / 1000);
+
+  resultTitle.textContent = "Game Over";
+
+  resultReason.innerHTML = `
+    <span class="result-question">${currentQuestionText || "Round ended"}</span>
+    <span class="result-answer-line">${message}</span>
+  `;
+
+  finalModes.textContent = `Bakbakan: Factoring Arena I | ${getSelectedGamesText()}`;
+  finalScore.textContent = score;
+  finalBest.textContent = bestStreak;
+  finalTime.textContent = formatTime(timeUsed);
+
+  resultOverlay.classList.remove("hidden");
+}
+
+function resetToSetup() {
+  clearInterval(timerInterval);
+  gameActive = false;
+
+  setupScreen.classList.remove("hidden");
+  gameScreen.classList.add("hidden");
+  resultOverlay.classList.add("hidden");
+
+  clearInputs();
+  choiceGrid.innerHTML = "";
+  feedbackEl.textContent = "";
+  feedbackEl.className = "feedback";
+
+  timerEl.textContent = selectedRound === "untimed" ? "∞" : "0";
+}
+
+function getSelectedGamesText() {
+  const names = selectedGames.map(game => {
+    if (game === 1) return "Game 1";
+    if (game === 2) return "Game 2";
+    return "Game 3";
+  });
+
+  return names.join(" + ");
+}
+
+function updateBadge() {
+  if (activeGame === 1) {
+    gameBadge.textContent = "Game 1 · Special Factors";
+  } else if (activeGame === 2) {
+    gameBadge.textContent = "Game 2 · x² + bx + c";
+  } else {
+    gameBadge.textContent = "Game 3 · ax² + bx + c = 0";
+  }
+}
+
+/* =========================
+   PROBLEM GENERATION FLOW
+========================= */
+
+function generateNewProblem() {
+  mistakes = 0;
+  feedbackEl.textContent = "";
+  feedbackEl.className = "feedback";
+  clearInputs();
+
+  factorGuide.classList.add("hidden");
+
+  choiceGrid.innerHTML = "";
+  choiceGrid.classList.add("hidden");
+  factorBox.classList.add("hidden");
+  rootBox.classList.add("hidden");
+  checkBtn.classList.remove("hidden");
+
+  activeGame = selectedGames[randomInt(0, selectedGames.length - 1)];
+  updateBadge();
+
+  if (activeGame === 1) {
+    currentProblem = generateSpecialFactors();
+
+    questionEl.innerHTML = currentProblem.questionHTML;
+
+    currentQuestionText = currentProblem.questionHTML;
+    currentCorrectAnswerText = currentProblem.answer;
+
+    checkBtn.classList.add("hidden");
+    choiceGrid.classList.remove("hidden");
+    factorGuide.classList.add("hidden");
+
+    generateChoicesForSpecialFactors();
+    return;
+  }
+
+  if (activeGame === 2) {
+    currentProblem = generateMonicQuadratic();
+
+    questionEl.innerHTML = formatPolynomial(
+      currentProblem.A,
+      currentProblem.B,
+      currentProblem.C
+    );
+
+    factorGuide.innerHTML = `
+      Factors <strong>(c)</strong> → Magnitude <strong>(b)</strong> → Direction <strong>(c-b)</strong>
+    `;
+    factorGuide.classList.remove("hidden");
+  }
+
+  if (activeGame === 3) {
+    currentProblem = generateGeneralQuadratic();
+
+    questionEl.innerHTML = `${formatPolynomial(
+      currentProblem.A,
+      currentProblem.B,
+      currentProblem.C
+    )} = 0`;
+
+    factorGuide.innerHTML = `
+      Solve for <strong>roots</strong> → via AC Method (Lowest Terms)
+    `;
+    factorGuide.classList.remove("hidden");
+  }
+
+  currentQuestionText = questionEl.innerHTML;
+  currentCorrectAnswerText = getOneCorrectAnswerText(currentProblem);
+
+  prepareInputsForGame();
+}
+
+/* =========================
+   GAME 1 SPECIAL FACTORS
+========================= */
+
+function generateSpecialFactors() {
+  const type = randomInt(1, 16);
+
+  if (type === 1) {
+    const k = randomInt(2, 15);
+    const correct = `(${formatBinomial(1, k)})(${formatBinomial(1, -k)})`;
+
+    return {
+      type: "differenceSquares",
+      questionHTML: `x² - ${k * k}`,
+      answer: correct,
+      distractors: [
+        `(${formatBinomial(1, -k)})(${formatBinomial(1, -k)})`,
+        `(${formatBinomial(1, k)})(${formatBinomial(1, k)})`,
+        ...makeFactorPairDistractors(k * k, "difference")
+      ]
+    };
+  }
+
+  if (type === 2) {
+    const k = randomInt(2, 12);
+    const correct = `(${formatBinomial(1, k)})(${formatBinomial(1, k)})`;
+
+    return {
+      type: "perfectSquarePositive",
+      questionHTML: `x² + ${2 * k}x + ${k * k}`,
+      answer: correct,
+      distractors: [
+        `(${formatBinomial(1, -k)})(${formatBinomial(1, -k)})`,
+        `(${formatBinomial(1, k)})(${formatBinomial(1, -k)})`,
+        ...makeFactorPairDistractors(k * k, "positive")
+      ]
+    };
+  }
+
+  if (type === 3) {
+    const k = randomInt(2, 12);
+    const correct = `(${formatBinomial(1, -k)})(${formatBinomial(1, -k)})`;
+
+    return {
+      type: "perfectSquareNegative",
+      questionHTML: `x² - ${2 * k}x + ${k * k}`,
+      answer: correct,
+      distractors: [
+        `(${formatBinomial(1, k)})(${formatBinomial(1, k)})`,
+        `(${formatBinomial(1, k)})(${formatBinomial(1, -k)})`,
+        ...makeFactorPairDistractors(k * k, "negative")
+      ]
+    };
+  }
+
+  if (type === 4) {
+    const m = randomInt(2, 6);
+    const n = randomInt(2, 12);
+    const correct = `(${formatBinomial(m, n)})(${formatBinomial(m, -n)})`;
+
+    return {
+      type: "coefficientDifferenceSquares",
+      questionHTML: `${m * m}x² - ${n * n}`,
+      answer: correct,
+      distractors: [
+        `(${formatBinomial(m, n)})(${formatBinomial(m, n)})`,
+        `(${formatBinomial(m, -n)})(${formatBinomial(m, -n)})`,
+        `(${formatBinomial(1, n)})(${formatBinomial(m * m, -n)})`,
+        `(${formatBinomial(m, 1)})(${formatBinomial(m, -n * n)})`
+      ]
+    };
+  }
+
+  if (type === 5) {
+    const k = randomInt(2, 8);
+    const correct = `(${formatBinomial(1, -k)})(${formatQuadraticFactor(1, k, k * k)})`;
+
+    return {
+      type: "differenceCubes",
+      questionHTML: `x³ - ${k * k * k}`,
+      answer: correct,
+      distractors: [
+        `(${formatBinomial(1, -k)})(${formatQuadraticFactor(1, 2 * k, k * k)})`,
+        `(${formatBinomial(1, -k)})(${formatQuadraticFactor(1, -k, k * k)})`,
+        `(${formatBinomial(1, -k)})(${formatQuadraticFactor(1, -2 * k, k * k)})`,
+        `(${formatBinomial(1, -k)})(${formatBinomial(1, -k)})(${formatBinomial(1, -k)})`
+      ]
+    };
+  }
+
+  if (type === 6) {
+    const k = randomInt(2, 8);
+    const correct = `(${formatBinomial(1, k)})(${formatQuadraticFactor(1, -k, k * k)})`;
+
+    return {
+      type: "sumCubes",
+      questionHTML: `x³ + ${k * k * k}`,
+      answer: correct,
+      distractors: [
+        `(${formatBinomial(1, k)})(${formatQuadraticFactor(1, -2 * k, k * k)})`,
+        `(${formatBinomial(1, k)})(${formatQuadraticFactor(1, k, k * k)})`,
+        `(${formatBinomial(1, k)})(${formatQuadraticFactor(1, 2 * k, k * k)})`,
+        `(${formatBinomial(1, k)})(${formatBinomial(1, k)})(${formatBinomial(1, k)})`
+      ]
+    };
+  }
+
+  if (type === 7) {
+    const k = randomInt(2, 8);
+    const correct = `(${formatBinomial(1, k)})³`;
+
+    return {
+      type: "perfectCubePositive",
+      questionHTML: `x³ + ${3 * k}x² + ${3 * k * k}x + ${k * k * k}`,
+      answer: correct,
+      distractors: [
+        `(${formatBinomial(1, -k)})³`,
+        `(${formatBinomial(1, k)})(${formatQuadraticFactor(1, -k, k * k)})`,
+        `(${formatBinomial(1, -k)})(${formatQuadraticFactor(1, k, k * k)})`,
+        `(${formatBinomial(1, k)})(${formatBinomial(1, k)})`
+      ]
+    };
+  }
+
+  if (type === 8) {
+    const k = randomInt(2, 8);
+    const correct = `(${formatBinomial(1, -k)})³`;
+
+    return {
+      type: "perfectCubeNegative",
+      questionHTML: `x³ - ${3 * k}x² + ${3 * k * k}x - ${k * k * k}`,
+      answer: correct,
+      distractors: [
+        `(${formatBinomial(1, k)})³`,
+        `(${formatBinomial(1, -k)})(${formatQuadraticFactor(1, k, k * k)})`,
+        `(${formatBinomial(1, k)})(${formatQuadraticFactor(1, -k, k * k)})`,
+        `(${formatBinomial(1, -k)})(${formatBinomial(1, -k)})`
+      ]
+    };
+  }
+
+  if (type === 9) {
+    const g = randomInt(2, 9);
+    const k = randomInt(2, 12);
+    const sign = Math.random() < 0.5 ? 1 : -1;
+
+    const middle = sign * g * k;
+    const correct = `${g}x(${formatBinomial(1, sign * k)})`;
+
+    const questionHTML =
+      middle > 0
+        ? `${g}x² + ${middle}x`
+        : `${g}x² - ${Math.abs(middle)}x`;
+
+    return {
+      type: "commonMonomialFactoring",
+      questionHTML,
+      answer: correct,
+      distractors: [
+        `${g}(${formatQuadraticFactor(1, sign * k, 0)})`,
+        `x(${formatBinomial(g, sign * g * k)})`,
+        `${g}x(${formatBinomial(1, -sign * k)})`,
+        `${g}(${formatBinomial(1, sign * k)})`
+      ]
+    };
+  }
+
+  if (type === 10) {
+    const m = randomInt(2, 5);
+    const n = randomInt(2, 8);
+
+    const A = m * m * m;
+    const C = n * n * n;
+
+    const correct = `(${formatBinomial(m, -n)})(${formatQuadraticFactor(m * m, m * n, n * n)})`;
+
+    return {
+      type: "coefficientDifferenceCubes",
+      questionHTML: `${A}x³ - ${C}`,
+      answer: correct,
+      distractors: [
+        `(${formatBinomial(m, -n)})(${formatQuadraticFactor(m * m, 2 * m * n, n * n)})`,
+        `(${formatBinomial(m, -n)})(${formatQuadraticFactor(m * m, -m * n, n * n)})`,
+        `(${formatBinomial(m, -n)})(${formatQuadraticFactor(m * m, -2 * m * n, n * n)})`,
+        `(${formatBinomial(m, -n)})(${formatBinomial(m, -n)})(${formatBinomial(m, -n)})`
+      ]
+    };
+  }
+
+  if (type === 11) {
+    const m = randomInt(2, 5);
+    const n = randomInt(2, 8);
+
+    const A = m * m * m;
+    const C = n * n * n;
+
+    const correct = `(${formatBinomial(m, n)})(${formatQuadraticFactor(m * m, -m * n, n * n)})`;
+
+    return {
+      type: "coefficientSumCubes",
+      questionHTML: `${A}x³ + ${C}`,
+      answer: correct,
+      distractors: [
+        `(${formatBinomial(m, n)})(${formatQuadraticFactor(m * m, -2 * m * n, n * n)})`,
+        `(${formatBinomial(m, n)})(${formatQuadraticFactor(m * m, m * n, n * n)})`,
+        `(${formatBinomial(m, n)})(${formatQuadraticFactor(m * m, 2 * m * n, n * n)})`,
+        `(${formatBinomial(m, n)})(${formatBinomial(m, n)})(${formatBinomial(m, n)})`
+      ]
+    };
+  }
+
+  if (type === 12) {
+    const n = randomNonSquare(10, 200);
+    const low = Math.floor(Math.sqrt(n));
+    const high = Math.ceil(Math.sqrt(n));
+
+    return {
+      type: "nonFactorableFakeDifferenceSquares",
+      questionHTML: `x² - ${n}`,
+      answer: NON_FACTORABLE,
+      distractors: [
+        `(${formatBinomial(1, low)})(${formatBinomial(1, -low)})`,
+        `(${formatBinomial(1, high)})(${formatBinomial(1, -high)})`,
+        `(${formatBinomial(1, 1)})(${formatBinomial(1, -n)})`,
+        `(${formatBinomial(1, -1)})(${formatBinomial(1, n)})`
+      ]
+    };
+  }
+
+  if (type === 13) {
+    const k = randomInt(3, 12);
+    let wrongMiddle;
+
+    do {
+      wrongMiddle = randomInt(-30, 30);
+    } while (
+      wrongMiddle === 0 ||
+      wrongMiddle === 2 * k ||
+      wrongMiddle === -2 * k ||
+      isMonicQuadraticFactorable(wrongMiddle, k * k)
+    );
+
+    const middlePart =
+      wrongMiddle > 0
+        ? ` + ${wrongMiddle}x`
+        : ` - ${Math.abs(wrongMiddle)}x`;
+
+    return {
+      type: "nonFactorableFakePerfectSquare",
+      questionHTML: `x²${middlePart} + ${k * k}`,
+      answer: NON_FACTORABLE,
+      distractors: [
+        `(${formatBinomial(1, k)})(${formatBinomial(1, k)})`,
+        `(${formatBinomial(1, -k)})(${formatBinomial(1, -k)})`,
+        `(${formatBinomial(1, k)})(${formatBinomial(1, -k)})`,
+        ...makeFactorPairDistractors(k * k, wrongMiddle > 0 ? "positive" : "negative")
+      ]
+    };
+  }
+
+  if (type === 14) {
+    const isSum = Math.random() < 0.5;
+    const n = randomNonCube(10, 500);
+    const root = Math.round(Math.cbrt(n));
+    const sign = isSum ? "+" : "-";
+    const firstFactor = isSum
+      ? formatBinomial(1, root)
+      : formatBinomial(1, -root);
+
+    const middleSign = isSum ? -root : root;
+
+    return {
+      type: "nonFactorableFakeCubeConstant",
+      questionHTML: `x³ ${sign} ${n}`,
+      answer: NON_FACTORABLE,
+      distractors: [
+        `(${firstFactor})(${formatQuadraticFactor(1, middleSign, root * root)})`,
+        `(${firstFactor})(${formatQuadraticFactor(1, 2 * middleSign, root * root)})`,
+        `(${firstFactor})(${formatQuadraticFactor(1, -middleSign, root * root)})`,
+        `(${firstFactor})(${firstFactor})(${firstFactor})`
+      ]
+    };
+  }
+
+  if (type === 15) {
+    const k = randomInt(2, 7);
+    const isPositive = Math.random() < 0.5;
+
+    const b = 3 * k;
+    const correctThird = 3 * k * k;
+    let wrongThird;
+
+    do {
+      wrongThird = correctThird + randomInt(-8, 8);
+    } while (wrongThird === correctThird || wrongThird === 0);
+
+    if (isPositive) {
+      return {
+        type: "nonFactorableFakePerfectCubePositive",
+        questionHTML: `x³ + ${b}x² + ${wrongThird}x + ${k * k * k}`,
+        answer: NON_FACTORABLE,
+        distractors: [
+          `(${formatBinomial(1, k)})³`,
+          `(${formatBinomial(1, k)})(${formatQuadraticFactor(1, -k, k * k)})`,
+          `(${formatBinomial(1, k)})(${formatQuadraticFactor(1, -2 * k, k * k)})`,
+          `(${formatBinomial(1, -k)})³`
+        ]
+      };
+    }
+
+    return {
+      type: "nonFactorableFakePerfectCubeNegative",
+      questionHTML: `x³ - ${b}x² + ${wrongThird}x - ${k * k * k}`,
+      answer: NON_FACTORABLE,
+      distractors: [
+        `(${formatBinomial(1, -k)})³`,
+        `(${formatBinomial(1, -k)})(${formatQuadraticFactor(1, k, k * k)})`,
+        `(${formatBinomial(1, -k)})(${formatQuadraticFactor(1, 2 * k, k * k)})`,
+        `(${formatBinomial(1, k)})³`
+      ]
+    };
+  }
+
+  const m = randomInt(2, 5);
+  const A = m * m * m;
+  const C = randomNonCube(10, 400);
+  const isSum = Math.random() < 0.5;
+  const sign = isSum ? "+" : "-";
+  const root = Math.round(Math.cbrt(C));
+
+  return {
+    type: "nonFactorableFakeCoefficientCube",
+    questionHTML: `${A}x³ ${sign} ${C}`,
+    answer: NON_FACTORABLE,
+    distractors: [
+      `(${formatBinomial(m, isSum ? root : -root)})(${formatQuadraticFactor(m * m, isSum ? -m * root : m * root, root * root)})`,
+      `(${formatBinomial(m, isSum ? root : -root)})(${formatQuadraticFactor(m * m, isSum ? -2 * m * root : 2 * m * root, root * root)})`,
+      `(${formatBinomial(m, isSum ? root : -root)})(${formatQuadraticFactor(m * m, isSum ? m * root : -m * root, root * root)})`,
+      `(${formatBinomial(m, isSum ? root : -root)})(${formatBinomial(m, isSum ? root : -root)})(${formatBinomial(m, isSum ? root : -root)})`
+    ]
+  };
+}
+
+/* =========================
+   GAME 1 CHOICES
+========================= */
+
+function generateChoicesForSpecialFactors() {
+  const correct = currentProblem.answer;
+
+  let normalChoices = [];
+
+  if (correct !== NON_FACTORABLE) {
+    normalChoices.push(correct);
+  }
+
+  const distractors = currentProblem.distractors || [];
+
+  for (let i = 0; i < distractors.length; i++) {
+    if (!normalChoices.includes(distractors[i]) && normalChoices.length < 4) {
+      normalChoices.push(distractors[i]);
+    }
+  }
+
+  while (normalChoices.length < 4) {
+    const backupProblem = generateSpecialFactors();
+    const backup = backupProblem.answer === NON_FACTORABLE
+      ? backupProblem.distractors[0]
+      : backupProblem.answer;
+
+    if (backup && !normalChoices.includes(backup)) {
+      normalChoices.push(backup);
+    }
+  }
+
+  normalChoices = shuffleArray(normalChoices).slice(0, 4);
+
+  const finalChoices = [...normalChoices, NON_FACTORABLE];
+
+  choiceGrid.innerHTML = "";
+
+  finalChoices.forEach(choice => {
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    btn.innerHTML = choice;
+
+    if (choice === NON_FACTORABLE) {
+      btn.classList.add("nonfactor-btn");
+    }
+
+    btn.addEventListener("click", () => checkChoiceAnswer(btn, choice, correct));
+    choiceGrid.appendChild(btn);
+  });
+}
+
+function checkChoiceAnswer(button, chosen, correct) {
+  if (!gameActive) return;
+
+  const allButtons = document.querySelectorAll(".choice-btn");
+
+  if (chosen === NON_FACTORABLE && correct !== NON_FACTORABLE) {
+    button.classList.add("wrong");
+
+    allButtons.forEach(btn => {
+      btn.disabled = true;
+
+      if (btn.innerHTML === correct) {
+        btn.classList.add("correct");
+      }
+    });
+
+    setTimeout(() => {
+      endGame("Game Over", `Incorrect. Correct answer: ${correct}`);
+    }, 800);
+
+    return;
+  }
+
+  if (chosen === correct) {
+    button.classList.add("correct");
+
+    score++;
+    streak++;
+    bestStreak = Math.max(bestStreak, streak);
+
+    scoreEl.textContent = score;
+    streakEl.textContent = streak;
+    bestStreakEl.textContent = bestStreak;
+
+    if (correct === NON_FACTORABLE) {
+      showGood("Correct! This one is non-factorable.");
+    } else {
+      showGood("Correct! Stage cleared.");
+    }
+
+    allButtons.forEach(btn => {
+      btn.disabled = true;
+    });
+
+    setTimeout(() => {
+      if (gameActive) generateNewProblem();
+    }, 700);
+
+    return;
+  }
+
+  mistakes++;
+  streak = 0;
+  streakEl.textContent = streak;
+
+  button.classList.add("wrong");
+  button.disabled = true;
+
+  if (mistakes === 1) {
+    showBad("Warning 1! Pili ka ulit.");
+  } else {
+    allButtons.forEach(btn => {
+      btn.disabled = true;
+
+      if (btn.innerHTML === correct) {
+        btn.classList.add("correct");
+      }
+    });
+
+    const message = correct === NON_FACTORABLE
+      ? "Incorrect. Correct answer: Non-factorable"
+      : `Incorrect. Correct answer: ${correct}`;
+
+    setTimeout(() => {
+      endGame("Game Over", message);
+    }, 900);
+  }
+}
+
+function makeFactorPairDistractors(n, mode) {
+  const pairs = getFactorPairs(n);
+  const choices = [];
+
+  pairs.forEach(pair => {
+    const [a, b] = pair;
+
+    if (mode === "difference") {
+      choices.push(`(${formatBinomial(1, a)})(${formatBinomial(1, -b)})`);
+      choices.push(`(${formatBinomial(1, -a)})(${formatBinomial(1, b)})`);
+      choices.push(`(${formatBinomial(1, a)})(${formatBinomial(1, b)})`);
+      choices.push(`(${formatBinomial(1, -a)})(${formatBinomial(1, -b)})`);
+    }
+
+    if (mode === "positive") {
+      choices.push(`(${formatBinomial(1, a)})(${formatBinomial(1, b)})`);
+      choices.push(`(${formatBinomial(1, -a)})(${formatBinomial(1, -b)})`);
+      choices.push(`(${formatBinomial(1, a)})(${formatBinomial(1, -b)})`);
+    }
+
+    if (mode === "negative") {
+      choices.push(`(${formatBinomial(1, -a)})(${formatBinomial(1, -b)})`);
+      choices.push(`(${formatBinomial(1, a)})(${formatBinomial(1, b)})`);
+      choices.push(`(${formatBinomial(1, a)})(${formatBinomial(1, -b)})`);
+    }
+  });
+
+  return shuffleArray(choices);
+}
+
+function getFactorPairs(n) {
+  const pairs = [];
+
+  for (let i = 1; i <= Math.sqrt(n); i++) {
+    if (n % i === 0) {
+      pairs.push([i, n / i]);
+    }
+  }
+
+  return pairs;
+}
+
+/* =========================
+   GAME 2: x² + bx + c
+========================= */
+
+function generateMonicQuadratic() {
+  let r;
+  let s;
+  let B;
+  let C;
+
+  do {
+    r = randomNonZero(-12, 12);
+    s = randomNonZero(-12, 12);
+    B = r + s;
+    C = r * s;
+  } while (B === 0 || C === 0);
+
+  return {
+    A: 1,
+    B,
+    C,
+    factors: [1, r, 1, s],
+    label: "Monic Quadratic"
+  };
+}
+
+/* =========================
+   GAME 3: ax² + bx + c = 0
+========================= */
+
+function generateGeneralQuadratic() {
+  let p;
+  let q;
+  let r;
+  let s;
+  let A;
+  let B;
+  let C;
+
+  do {
+    p = randomInt(2, 8);
+    r = randomInt(2, 8);
+    q = randomNonZero(-12, 12);
+    s = randomNonZero(-12, 12);
+
+    A = p * r;
+    B = p * s + r * q;
+    C = q * s;
+  } while (
+    A <= 1 ||
+    B === 0 ||
+    C === 0 ||
+    Math.abs(B) > 90 ||
+    Math.abs(C) > 160
+  );
+
+  return {
+    A,
+    B,
+    C,
+    factors: [p, q, r, s],
+    roots: [
+      reduceFraction(-q, p),
+      reduceFraction(-s, r)
+    ],
+    label: "Quadratic Equation Roots"
+  };
+}
+
+/* =========================
+   GAME 2 AND 3 ANSWER CHECKER
+========================= */
+
+function checkAnswer() {
+  if (!gameActive || !currentProblem) return;
+
+  if (activeGame === 1) return;
+
+  if (activeGame === 2) {
+    checkGame2FactoredAnswer();
+    return;
+  }
+
+  if (activeGame === 3) {
+    checkGame3RootAnswer();
+    return;
+  }
+}
+
+function checkGame2FactoredAnswer() {
+  if (b1Sign === null || b2Sign === null) {
+    showBad("Choose the signs first.");
+    return;
+  }
+
+  const a1 = Number(a1Input.value);
+  const b1 = getSignedConstant(b1Input, b1Sign);
+  const a2 = Number(a2Input.value);
+  const b2 = getSignedConstant(b2Input, b2Sign);
+
+  if (
+    a1Input.value === "" ||
+    b1Input.value === "" ||
+    a2Input.value === "" ||
+    b2Input.value === ""
+  ) {
+    showBad("Kulang! Complete the two binomial factors first.");
+    return;
+  }
+
+  const productA = a1 * a2;
+  const productB = a1 * b2 + a2 * b1;
+  const productC = b1 * b2;
+
+  const isCorrect =
+    productA === currentProblem.A &&
+    productB === currentProblem.B &&
+    productC === currentProblem.C;
+
+  if (isCorrect) {
+    markCorrectAndContinue();
+  } else {
+    handleWrongAttempt(getOneCorrectFactorization(currentProblem));
+  }
+}
+
+function checkGame3RootAnswer() {
+  if (root1Input.value.trim() === "" || root2Input.value.trim() === "") {
+    showBad("Kulang! Enter both roots.");
+    return;
+  }
+
+  const userRoot1 = parseFractionInput(root1Input.value);
+  const userRoot2 = parseFractionInput(root2Input.value);
+
+  if (!userRoot1 || !userRoot2) {
+    showBad("Use integers or fractions only. Example: -3/2");
+    return;
+  }
+
+  const correctRoot1 = currentProblem.roots[0];
+  const correctRoot2 = currentProblem.roots[1];
+
+  const directMatch =
+    fractionsEqual(userRoot1, correctRoot1) &&
+    fractionsEqual(userRoot2, correctRoot2);
+
+  const swappedMatch =
+    fractionsEqual(userRoot1, correctRoot2) &&
+    fractionsEqual(userRoot2, correctRoot1);
+
+  if (directMatch || swappedMatch) {
+    markCorrectAndContinue();
+  } else {
+    const answerText = `x = ${formatFraction(correctRoot1)}, x = ${formatFraction(correctRoot2)}`;
+    handleWrongAttempt(answerText);
+  }
+}
+
+function markCorrectAndContinue() {
+  score++;
+  streak++;
+  bestStreak = Math.max(bestStreak, streak);
+
+  scoreEl.textContent = score;
+  streakEl.textContent = streak;
+  bestStreakEl.textContent = bestStreak;
+
+  showGood("Correct! Stage cleared.");
+
+  setTimeout(() => {
+    if (gameActive) generateNewProblem();
+  }, 650);
+}
+
+function handleWrongAttempt(answerText) {
+  mistakes++;
+  streak = 0;
+  streakEl.textContent = streak;
+
+  if (mistakes === 1) {
+    showBad("Warning 1! Check your signs or simplification.");
+  } else {
+    endGame("Game Over", `Incorrect. Correct answer: ${answerText}`);
+  }
+}
+
+/* =========================
+   INPUT BEHAVIOR
+========================= */
+
+function prepareInputsForGame() {
+  factorBox.classList.remove("game2-mode");
+  factorBox.classList.remove("game3-mode");
+
+  resetSignButtons();
+
+  factorBox.classList.add("hidden");
+  rootBox.classList.add("hidden");
+
+  a1Input.disabled = false;
+  a2Input.disabled = false;
+
+  a1Input.placeholder = "?";
+  b1Input.placeholder = "?";
+  a2Input.placeholder = "?";
+  b2Input.placeholder = "?";
+
+  b1Input.value = "";
+  b2Input.value = "";
+
+  root1Input.value = "";
+  root2Input.value = "";
+
+  if (activeGame === 2) {
+    factorBox.classList.remove("hidden");
+    factorBox.classList.add("game2-mode");
+
+    a1Input.value = 1;
+    a2Input.value = 1;
+
+    b1Input.placeholder = "";
+    b2Input.placeholder = "";
+  }
+
+  if (activeGame === 3) {
+    rootBox.classList.remove("hidden");
+
+    root1Input.placeholder = "ex. 1/2";
+    root2Input.placeholder = "ex. -3";
+  }
+}
+
+function clearInputs() {
+  factorBox.classList.remove("game2-mode");
+  factorBox.classList.remove("game3-mode");
+
+  a1Input.value = "";
+  b1Input.value = "";
+  a2Input.value = "";
+  b2Input.value = "";
+
+  if (root1Input) root1Input.value = "";
+  if (root2Input) root2Input.value = "";
+
+  a1Input.disabled = false;
+  a2Input.disabled = false;
+
+  resetSignButtons();
+}
+
+/* =========================
+   FORMATTERS
+========================= */
+
+function formatPolynomial(A, B, C) {
+  let html = "";
+
+  if (A === 1) {
+    html += "x²";
+  } else if (A === -1) {
+    html += "-x²";
+  } else {
+    html += `${A}x²`;
+  }
+
+  if (B > 0) {
+    html += ` + ${B === 1 ? "" : B}x`;
+  } else if (B < 0) {
+    html += ` - ${Math.abs(B) === 1 ? "" : Math.abs(B)}x`;
+  }
+
+  if (C > 0) {
+    html += ` + ${C}`;
+  } else if (C < 0) {
+    html += ` - ${Math.abs(C)}`;
+  }
+
+  return html;
+}
+
+function formatBinomial(a, b) {
+  let text = "";
+
+  if (a === 1) {
+    text += "x";
+  } else if (a === -1) {
+    text += "-x";
+  } else {
+    text += `${a}x`;
+  }
+
+  if (b > 0) {
+    text += ` + ${b}`;
+  } else if (b < 0) {
+    text += ` - ${Math.abs(b)}`;
+  }
+
+  return text;
+}
+
+function formatQuadraticFactor(a, b, c) {
+  let text = "";
+
+  if (a === 1) {
+    text += "x²";
+  } else if (a === -1) {
+    text += "-x²";
+  } else {
+    text += `${a}x²`;
+  }
+
+  if (b > 0) {
+    text += ` + ${b === 1 ? "" : b}x`;
+  } else if (b < 0) {
+    text += ` - ${Math.abs(b) === 1 ? "" : Math.abs(b)}x`;
+  }
+
+  if (c > 0) {
+    text += ` + ${c}`;
+  } else if (c < 0) {
+    text += ` - ${Math.abs(c)}`;
+  }
+
+  return text;
+}
+
+function getFactorTextFromArray(arr) {
+  const [a, b, c, d] = arr;
+  return `(${formatBinomial(a, b)})(${formatBinomial(c, d)})`;
+}
+
+function getOneCorrectFactorization(problem) {
+  if (problem.factors) {
+    return getFactorTextFromArray(problem.factors);
+  }
+
+  const factors = findIntegerFactorization(problem.A, problem.B, problem.C);
+
+  if (!factors) {
+    return "not found";
+  }
+
+  return getFactorTextFromArray(factors);
+}
+
+function getOneCorrectAnswerText(problem) {
+  if (problem.roots) {
+    return `x = ${formatFraction(problem.roots[0])}, x = ${formatFraction(problem.roots[1])}`;
+  }
+
+  if (problem.answer) {
+    return problem.answer;
+  }
+
+  return getOneCorrectFactorization(problem);
+}
+
+function findIntegerFactorization(A, B, C) {
+  const limit = 50;
+
+  for (let a = -limit; a <= limit; a++) {
+    if (a === 0) continue;
+
+    for (let c = -limit; c <= limit; c++) {
+      if (c === 0) continue;
+      if (a * c !== A) continue;
+
+      for (let b = -limit; b <= limit; b++) {
+        for (let d = -limit; d <= limit; d++) {
+          if (b * d !== C) continue;
+
+          if (a * d + c * b === B) {
+            return [a, b, c, d];
+          }
+        }
+      }
+    }
+  }
+
+  return null;
+}
+
+/* =========================
+   FEEDBACK
+========================= */
+
+function showGood(message) {
+  feedbackEl.textContent = message;
+  feedbackEl.className = "feedback good";
+}
+
+function showBad(message) {
+  feedbackEl.textContent = message;
+  feedbackEl.className = "feedback bad";
+}
+
+/* =========================
+   RANDOM HELPERS
+========================= */
+
+function randomInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function randomNonZero(min, max) {
+  let n;
+
+  do {
+    n = randomInt(min, max);
+  } while (n === 0);
+
+  return n;
+}
+
+function randomNonSquare(min, max) {
+  let n;
+
+  do {
+    n = randomInt(min, max);
+  } while (Number.isInteger(Math.sqrt(n)));
+
+  return n;
+}
+
+function randomNonCube(min, max) {
+  let n;
+
+  do {
+    n = randomInt(min, max);
+  } while (Number.isInteger(Math.cbrt(n)));
+
+  return n;
+}
+
+function isMonicQuadraticFactorable(B, C) {
+  for (let r = -Math.abs(C) - 1; r <= Math.abs(C) + 1; r++) {
+    for (let s = -Math.abs(C) - 1; s <= Math.abs(C) + 1; s++) {
+      if (r + s === B && r * s === C) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
+/* =========================
+   FRACTION HELPERS FOR GAME 3
+========================= */
+
+function gcd(a, b) {
+  let x = Math.abs(a);
+  let y = Math.abs(b);
+
+  while (y !== 0) {
+    const temp = y;
+    y = x % y;
+    x = temp;
+  }
+
+  return x || 1;
+}
+
+function reduceFraction(numerator, denominator) {
+  if (denominator === 0) return null;
+
+  let n = numerator;
+  let d = denominator;
+
+  if (d < 0) {
+    n *= -1;
+    d *= -1;
+  }
+
+  const divisor = gcd(n, d);
+
+  return {
+    n: n / divisor,
+    d: d / divisor
+  };
+}
+
+function parseFractionInput(value) {
+  const clean = value.trim().replace(/\s+/g, "");
+
+  if (clean === "") return null;
+
+  if (clean.includes("/")) {
+    const parts = clean.split("/");
+
+    if (parts.length !== 2) return null;
+
+    const numerator = Number(parts[0]);
+    const denominator = Number(parts[1]);
+
+    if (
+      !Number.isInteger(numerator) ||
+      !Number.isInteger(denominator) ||
+      denominator === 0
+    ) {
+      return null;
+    }
+
+    return reduceFraction(numerator, denominator);
+  }
+
+  const whole = Number(clean);
+
+  if (!Number.isInteger(whole)) return null;
+
+  return reduceFraction(whole, 1);
+}
+
+function fractionsEqual(a, b) {
+  return a && b && a.n === b.n && a.d === b.d;
+}
+
+function formatFraction(frac) {
+  if (frac.d === 1) {
+    return `${frac.n}`;
+  }
+
+  return `${frac.n}/${frac.d}`;
+}
+
+/* =========================
+   GENERAL HELPERS
+========================= */
+
+function shuffleArray(array) {
+  const copy = [...array];
+
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+
+  return copy;
+}
+
+function formatTime(totalSeconds) {
+  const safeSeconds = Math.max(0, totalSeconds);
+  const minutes = Math.floor(safeSeconds / 60);
+  const seconds = safeSeconds % 60;
+
+  return `${minutes}:${String(seconds).padStart(2, "0")}`;
+}
+  </script>
+
+</body>
+</html>
