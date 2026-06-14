@@ -7,7 +7,7 @@
   <title>Factoring Arena I</title>
 
   <style>
-:root {
+ :root {
   --bg1: #050505;
   --bg2: #101010;
   --panel: rgba(255, 230, 0, 0.06);
@@ -38,12 +38,14 @@ body {
     linear-gradient(135deg, var(--bg1), var(--bg2));
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 22px;
+  align-items: flex-start;
+  padding: 28px 18px;
 }
 
 .app {
-  width: min(1080px, 100%);
+  width: min(1180px, 100%);
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .hidden {
@@ -59,6 +61,8 @@ body {
 }
 
 .premium-header {
+  width: 100%;
+  text-align: center;
   margin-bottom: 30px;
   padding-top: 8px;
 }
@@ -119,8 +123,10 @@ body {
 ========================= */
 
 .setup-card {
-  width: min(1040px, 100%);
-  margin: 0 auto;
+  width: min(1120px, 100%);
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
   padding: clamp(22px, 3vw, 34px);
   border-radius: 30px;
   background:
@@ -134,11 +140,16 @@ body {
     0 0 28px rgba(255, 230, 0, 0.10);
 }
 
+#setupScreen {
+  max-width: 1120px;
+}
+
 .setup-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 22px;
+  width: 100%;
   margin-bottom: 28px;
 }
 
@@ -229,11 +240,11 @@ body {
 }
 
 .mode-grid {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .option-grid {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .mode-btn,
@@ -274,6 +285,7 @@ body {
 }
 
 .premium-mode-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 0;
 }
@@ -303,14 +315,14 @@ body {
 .premium-mode-grid .mode-btn strong {
   display: block;
   color: var(--text);
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 950;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .premium-mode-grid .mode-btn span {
   color: rgba(255, 253, 231, 0.58);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   line-height: 1.35;
   margin-top: 10px;
 }
@@ -778,7 +790,7 @@ input:focus {
 }
 
 /* =========================
-   GAME 3 ROOT INPUTS
+   GAME 3 AND GAME 4 ROOT INPUTS
 ========================= */
 
 .root-box {
@@ -999,6 +1011,17 @@ input:focus {
 }
 
 /* =========================
+   TABLET
+========================= */
+
+@media (max-width: 950px) {
+  .premium-mode-grid,
+  .mode-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================
    MOBILE
 ========================= */
 
@@ -1035,6 +1058,7 @@ input:focus {
   }
 
   .setup-card {
+    width: 100%;
     border-radius: 24px;
     padding: 18px;
   }
@@ -1250,8 +1274,14 @@ input:focus {
 
         <button class="mode-btn" data-game="3" type="button">
           <small>Game 3</small>
+          <strong>x² + bx + c = 0</strong>
+          <span>Monic roots</span>
+        </button>
+
+        <button class="mode-btn" data-game="4" type="button">
+          <small>Game 4</small>
           <strong>ax² + bx + c = 0</strong>
-          <span>Find roots in lowest terms</span>
+          <span>Roots in lowest terms</span>
         </button>
       </div>
     </div>
@@ -1322,8 +1352,8 @@ input:focus {
       <!-- GAME 1 CHOICES -->
       <div id="choiceGrid" class="choice-grid hidden"></div>
 
-      <!-- GAME 2 INPUTS -->
-      <div id="factorBox" class="factor-box">
+      <!-- GAME 2 FACTORING INPUTS -->
+      <div id="factorBox" class="factor-box hidden">
         <span class="symbol">(</span>
 
         <div class="factor">
@@ -1345,7 +1375,7 @@ input:focus {
         <span class="symbol">)</span>
       </div>
 
-      <!-- GAME 3 ROOT INPUTS -->
+      <!-- GAME 3 AND GAME 4 ROOT INPUTS -->
       <div id="rootBox" class="root-box hidden">
         <span class="root-label">x =</span>
         <input id="root1" type="text" placeholder="root 1" />
@@ -1392,7 +1422,8 @@ input:focus {
 
         <div>
           <span>Time</span>
-          <strong id="finalTime">0:00</strong>
+          <strong 
+                  id="finalTime">0:00</strong>
         </div>
       </div>
 
@@ -1406,7 +1437,7 @@ input:focus {
 </div>
 
   <div class="app">
-    <!-- your app HTML here -->
+    <!-- your full app HTML here -->
   </div>
 
 
@@ -1794,7 +1825,8 @@ function getSelectedGamesText() {
   const names = selectedGames.map(game => {
     if (game === 1) return "Game 1";
     if (game === 2) return "Game 2";
-    return "Game 3";
+    if (game === 3) return "Game 3";
+    return "Game 4";
   });
 
   return names.join(" + ");
@@ -1805,8 +1837,10 @@ function updateBadge() {
     gameBadge.textContent = "Game 1 · Special Factors";
   } else if (activeGame === 2) {
     gameBadge.textContent = "Game 2 · x² + bx + c";
+  } else if (activeGame === 3) {
+    gameBadge.textContent = "Game 3 · x² + bx + c = 0";
   } else {
-    gameBadge.textContent = "Game 3 · ax² + bx + c = 0";
+    gameBadge.textContent = "Game 4 · ax² + bx + c = 0";
   }
 }
 
@@ -1863,6 +1897,21 @@ function generateNewProblem() {
   }
 
   if (activeGame === 3) {
+    currentProblem = generateMonicQuadraticRoots();
+
+    questionEl.innerHTML = `${formatPolynomial(
+      currentProblem.A,
+      currentProblem.B,
+      currentProblem.C
+    )} = 0`;
+
+    factorGuide.innerHTML = `
+ Factors <strong>(c)</strong> → Magnitude <strong>(b)</strong> → Direction <strong>(c-b)</strong>
+    `;
+    factorGuide.classList.remove("hidden");
+  }
+
+  if (activeGame === 4) {
     currentProblem = generateGeneralQuadratic();
 
     questionEl.innerHTML = `${formatPolynomial(
@@ -2400,7 +2449,7 @@ function getFactorPairs(n) {
 }
 
 /* =========================
-   GAME 2: x² + bx + c
+   GAME 2: x² + bx + c FACTORING
 ========================= */
 
 function generateMonicQuadratic() {
@@ -2421,12 +2470,42 @@ function generateMonicQuadratic() {
     B,
     C,
     factors: [1, r, 1, s],
-    label: "Monic Quadratic"
+    label: "Monic Quadratic Factoring"
   };
 }
 
 /* =========================
-   GAME 3: ax² + bx + c = 0
+   GAME 3: x² + bx + c = 0 ROOTS
+========================= */
+
+function generateMonicQuadraticRoots() {
+  let r;
+  let s;
+  let B;
+  let C;
+
+  do {
+    r = randomNonZero(-12, 12);
+    s = randomNonZero(-12, 12);
+    B = r + s;
+    C = r * s;
+  } while (B === 0 || C === 0);
+
+  return {
+    A: 1,
+    B,
+    C,
+    factors: [1, r, 1, s],
+    roots: [
+      reduceFraction(-r, 1),
+      reduceFraction(-s, 1)
+    ],
+    label: "Monic Quadratic Roots"
+  };
+}
+
+/* =========================
+   GAME 4: ax² + bx + c = 0 ROOTS
 ========================= */
 
 function generateGeneralQuadratic() {
@@ -2464,12 +2543,12 @@ function generateGeneralQuadratic() {
       reduceFraction(-q, p),
       reduceFraction(-s, r)
     ],
-    label: "Quadratic Equation Roots"
+    label: "General Quadratic Roots"
   };
 }
 
 /* =========================
-   GAME 2 AND 3 ANSWER CHECKER
+   GAME 2, 3, AND 4 ANSWER CHECKER
 ========================= */
 
 function checkAnswer() {
@@ -2482,8 +2561,8 @@ function checkAnswer() {
     return;
   }
 
-  if (activeGame === 3) {
-    checkGame3RootAnswer();
+  if (activeGame === 3 || activeGame === 4) {
+    checkRootAnswer();
     return;
   }
 }
@@ -2525,7 +2604,7 @@ function checkGame2FactoredAnswer() {
   }
 }
 
-function checkGame3RootAnswer() {
+function checkRootAnswer() {
   if (root1Input.value.trim() === "" || root2Input.value.trim() === "") {
     showBad("Kulang! Enter both roots.");
     return;
@@ -2625,6 +2704,13 @@ function prepareInputsForGame() {
   }
 
   if (activeGame === 3) {
+    rootBox.classList.remove("hidden");
+
+    root1Input.placeholder = "ex. -3";
+    root2Input.placeholder = "ex. 5";
+  }
+
+  if (activeGame === 4) {
     rootBox.classList.remove("hidden");
 
     root1Input.placeholder = "ex. 1/2";
@@ -2847,7 +2933,7 @@ function isMonicQuadraticFactorable(B, C) {
 }
 
 /* =========================
-   FRACTION HELPERS FOR GAME 3
+   FRACTION HELPERS
 ========================= */
 
 function gcd(a, b) {
